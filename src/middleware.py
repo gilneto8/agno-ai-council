@@ -45,13 +45,19 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
                         self.file = file
                         
                     def write(self, message):
-                        self.original.write(message)
-                        self.file.write(message)
-                        self.file.flush()
+                        try:
+                            self.original.write(message)
+                            self.file.write(message)
+                            self.file.flush()
+                        except Exception as e:
+                            logging.error(f"Failed to write to tee: {e}")   
                         
                     def flush(self):
-                        self.original.flush()
-                        self.file.flush()
+                        try:
+                            self.original.flush()
+                            self.file.flush()
+                        except Exception as e:
+                            logging.error(f"Failed to flush tee: {e}")
                         
                     def isatty(self):
                         return getattr(self.original, 'isatty', lambda: False)()

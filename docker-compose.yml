@@ -14,7 +14,7 @@ services:
     env_file:
       - .env
     volumes:
-      - /root/workspace:/app/workspace
+      - ./workspace:/app/workspace
       - ./logs:/app/logs
     restart: unless-stopped
     healthcheck:
