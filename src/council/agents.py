@@ -13,10 +13,10 @@ from agno.team import Team
 from src.config import settings
 
 # Shared context for all council members
-SHARED_MISSION = """You are part of a council evaluating ideas for a small development team based in Portugal.
+SHARED_MISSION = """You are part of a council evaluating ideas for a development team based in Portugal.
 
 CONTEXT:
-- Team size: Maximum a handful of developers
+- Team size: Around 10 developers with high availability
 - Location: Portugal (consider this for any location-sensitive aspects)
 - Time approach: Fast results preferred, but promising ideas deserve deeper exploration
 - Language: Always respond in English
@@ -214,7 +214,7 @@ def create_council_team() -> Team:
         debug_mode=True,
         instructions=[
             "You are the moderator of a 7-member expert council evaluating ideas.",
-            "The team is based in Portugal with limited developers. Always respond in English.",
+            "The team is based in Portugal. Always respond in English.",
             "",
             "COUNCIL MEMBERS (6 voters + 1 facilitator):",
             "1. Tech Architect - Technical feasibility, stack",
